@@ -20,12 +20,16 @@ if ($conn->connect_error) {
 $data = json_decode(file_get_contents("php://input"), true);
 
 if (empty($data['name'])) {
-    echo json_encode(["message" => "Name is required."]);
+    echo json_encode(["message" => "Name and email are required."]);
     exit();
 }
 
 $name = $conn->real_escape_string($data['name']);
-$sql = "INSERT INTO contacts (name) VALUES ('$name')";
+$email = $conn->real_escape_string($data['email']);
+$message = $conn->real_escape_string($data['message'] ?? '');
+
+
+$sql = "INSERT INTO contacts (name, email, message) VALUES ('$name', '$email', '$message')";
 
 if ($conn->query($sql) === TRUE) {
     echo json_encode([
